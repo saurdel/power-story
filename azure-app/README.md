@@ -1,11 +1,11 @@
-# React + Node.js + Cosmos DB on Azure
+# React + FastAPI + Cosmos DB on Azure
 
 Architecture (per environment, all in one resource group `rg-<project>-<env>`):
 
 | Piece | Azure service | Why |
 |---|---|---|
 | React frontend | Static Web Apps | Cheap/free, global CDN, GitHub deploy |
-| Node.js API (Express) | App Service (Linux) | Simple, supports managed identity |
+| FastAPI (Python) API | App Service (Linux) | Simple, supports managed identity |
 | Database | Cosmos DB (NoSQL API) | Serverless in dev, autoscale in prod |
 | Auth API -> DB | Managed identity + Cosmos RBAC | No keys/connection strings to leak |
 | Monitoring | Log Analytics + Application Insights | Logs and traces |
@@ -15,7 +15,7 @@ Architecture (per environment, all in one resource group `rg-<project>-<env>`):
 ## Part 1 - One-time setup
 
 1. **Install tools**: [Azure CLI](https://learn.microsoft.com/cli/azure/install-azure-cli),
-   [Terraform >= 1.6](https://developer.hashicorp.com/terraform/install), Node.js 20, Git.
+   [Terraform >= 1.6](https://developer.hashicorp.com/terraform/install), Python 3.12, Node.js 20 (for React), Git.
 2. **Log in and pick the subscription**
    ```bash
    az login
@@ -47,7 +47,7 @@ az cosmosdb sql container create -a cosmos-manual-$SUF -g $RG -d appdb -n items 
 
 # API
 az appservice plan create -n asp-manual -g $RG --is-linux --sku B1
-az webapp create -n app-manual-$SUF -g $RG -p asp-manual --runtime "NODE:20-lts"
+az webapp create -n app-manual-$SUF -g $RG -p asp-manual --runtime "PYTHON:3.12"
 az webapp identity assign -n app-manual-$SUF -g $RG
 
 # Frontend
@@ -98,7 +98,7 @@ Outputs (`terraform output`) give the API URL, web URL, and (sensitive) SWA depl
 
 ## Part 4 - The app
 
-- `api/` - Express API using `@azure/cosmos` + `DefaultAzureCredential`.
+- `api/` - FastAPI app (`main.py`) using the async `azure-cosmos` SDK + `DefaultAzureCredential`.
 - `web/` - create the React app yourself: `npm create vite@latest web -- --template react`
   (run from `azure-app/`), then call the API via `VITE_API_URL`.
 
@@ -107,13 +107,14 @@ Run locally (uses your `az login` identity; grant yourself Cosmos data access fi
 az cosmosdb sql role assignment create -a <cosmos-account> -g <rg> \
   --role-definition-id 00000000-0000-0000-0000-000000000002 \
   --principal-id $(az ad signed-in-user show --query id -o tsv) --scope "/"
-cd api && npm install
-COSMOS_ENDPOINT=$(cd ../terraform && terraform output -raw cosmos_endpoint) npm start
+cd api && python3 -m venv .venv && source .venv/bin/activate && pip install -r requirements.txt
+export COSMOS_ENDPOINT=$(cd ../terraform && terraform output -raw cosmos_endpoint)
+uvicorn main:app --reload --port 8080   # docs at http://localhost:8080/docs
 ```
 
 ## Part 5 - Deploy
 
-**API** (manual): `cd api && zip -r ../api.zip . -x node_modules/\* && az webapp deploy -g <rg> -n <api_name> --src-path ../api.zip --type zip`
+**API** (manual): `cd api && zip -r ../api.zip . -x '.venv/*' '__pycache__/*' && az webapp deploy -g <rg> -n <api_name> --src-path ../api.zip --type zip`
 
 **Frontend**: `cd web && npm run build`, then
 ```bash
@@ -127,6 +128,7 @@ SWA token as a repo secret. Ask and I'll add the workflows.
 ## Notes / gotchas
 
 - Cosmos free tier (1000 RU/s) can't be combined with serverless; only one free account per subscription.
+- The App Service startup command (gunicorn + uvicorn worker, port 8000) is set in Terraform; App Service builds `requirements.txt` on zip deploy.
 - Static Web Apps only support a handful of regions, hence the separate `static_web_app_location`.
 - App Service name and Cosmos account name must be globally unique; Terraform appends a random suffix.
 - Terraform state can contain secrets (the SWA token) - keep the state storage private.

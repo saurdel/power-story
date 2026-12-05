@@ -27,7 +27,7 @@ variable "static_web_app_location" {
 }
 
 variable "app_service_sku" {
-  description = "App Service plan SKU for the Node API (B1 for dev, P0v3 or higher for prod)."
+  description = "App Service plan SKU for the FastAPI app (B1 for dev, P0v3 or higher for prod)."
   type        = string
   default     = "B1"
 }
@@ -38,10 +38,10 @@ variable "static_web_app_sku" {
   default     = "Free"
 }
 
-variable "node_version" {
-  description = "Node.js major version for the API."
+variable "python_version" {
+  description = "Python version for the FastAPI app."
   type        = string
-  default     = "20-lts"
+  default     = "3.12"
 }
 
 variable "cosmos_database_name" {

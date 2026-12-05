@@ -35,7 +35,7 @@ resource "azurerm_application_insights" "appi" {
   location            = azurerm_resource_group.rg.location
   resource_group_name = azurerm_resource_group.rg.name
   workspace_id        = azurerm_log_analytics_workspace.law.id
-  application_type    = "Node.JS"
+  application_type    = "web"
   tags                = local.tags
 }
 
@@ -96,7 +96,7 @@ resource "azurerm_cosmosdb_sql_container" "containers" {
   }
 }
 
-# ---------- API: App Service (Node.js) ----------
+# ---------- API: App Service (Python / FastAPI) ----------
 resource "azurerm_service_plan" "plan" {
   name                = "asp-${local.base_name}"
   location            = azurerm_resource_group.rg.location
@@ -123,17 +123,12 @@ resource "azurerm_linux_web_app" "api" {
     minimum_tls_version = "1.2"
     ftps_state          = "Disabled"
     health_check_path   = "/health"
+    app_command_line    = "gunicorn -k uvicorn.workers.UvicornWorker -w 2 -b 0.0.0.0:8000 main:app"
 
     application_stack {
-      node_version = var.node_version
+      python_version = var.python_version
     }
 
-    cors {
-      allowed_origins = concat(
-        var.cors_allowed_origins,
-        ["https://${azurerm_static_web_app.web.default_host_name}"]
-      )
-    }
   }
 
   app_settings = {
@@ -142,6 +137,11 @@ resource "azurerm_linux_web_app" "api" {
     APPLICATIONINSIGHTS_CONNECTION_STRING = azurerm_application_insights.appi.connection_string
     SCM_DO_BUILD_DURING_DEPLOYMENT        = "true"
     WEBSITE_RUN_FROM_PACKAGE              = "0"
+    # CORS is handled in FastAPI (CORSMiddleware) using this list.
+    CORS_ALLOWED_ORIGINS = join(",", concat(
+      var.cors_allowed_origins,
+      ["https://${azurerm_static_web_app.web.default_host_name}"]
+    ))
   }
 }
 
