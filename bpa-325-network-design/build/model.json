@@ -1,0 +1,394 @@
+{
+ "new_site": 286990,
+ "retro_site": 281886,
+ "capex": {
+  "New arenas (CLT, SAC, MSP) x3": 860970,
+  "Retrofit arenas (ATL, DEN, PHX) x3": 845658,
+  "HQ hub + NOC": 94600,
+  "Pop-up venue kits x2": 36300
+ },
+ "capex_total": 1837528,
+ "baseline_capex_offset": 210000,
+ "net_capex": 1627528,
+ "site_opex": {
+  "ISP circuits (5G DIA + 5G DIA + 1G broadcast DIA + 5G SIMs)": 68400,
+  "ISP DDoS mitigation add-on": 6000,
+  "Cloud-managed switch/AP subscriptions": 3940,
+  "Firewall security + SD-WAN subscription (HA pair)": 7600,
+  "Hardware support (12% of active hardware)": 16488,
+  "Sensors, spares top-up, misc": 1500
+ },
+ "site_opex_total": 103928,
+ "central_opex": {
+  "Identity, NAC and ZTNA licensing": 36000,
+  "SIEM / log retention": 28000,
+  "Central firewall manager + analyzer": 14000,
+  "Cloud SD-WAN hubs (2 regions) + transit": 19200,
+  "Managed NOC (after-hours alert triage)": 48000,
+  "Network engineer, 1 FTE loaded": 125000,
+  "Security engineer, 1 FTE loaded": 135000,
+  "Training + certification": 12000
+ },
+ "central_total": 417200,
+ "gross_opex": 1040768,
+ "baseline_opex_offset": 280800,
+ "net_opex": 759968,
+ "ben": {
+  "Avoided outage cost (refunds, make-goods, overtime)": 138600.00000000003,
+  "Stream audience and ad/sponsor revenue lift (+10%)": 40000,
+  "Sponsor retention (3% of $1.2M)": 36000,
+  "VIP premium-connectivity packages": 25000,
+  "Cafe dwell time and spend": 20000
+ },
+ "ben_site": 259600.00000000003,
+ "popup_ben": 150000,
+ "base_annual": 1707600.0000000002,
+ "scenarios": {
+  "Conservative (70% of benefits)": {
+   "payback": 4.686843915785538,
+   "npv": -277098.4256271925,
+   "roi5": 0.10508744058473961,
+   "cum": [
+    -1627528,
+    -1670304.0,
+    -1354484.0,
+    -883272.3999999999,
+    -375125.412,
+    171032.7520000001
+   ],
+   "rows": [
+    [
+     1,
+     717192.0,
+     759968,
+     -42776.0,
+     -1670304.0
+    ],
+    [
+     2,
+     1075788.0,
+     759968,
+     315820.0,
+     -1354484.0
+    ],
+    [
+     3,
+     1231179.6,
+     759968,
+     471211.6000000001,
+     -883272.3999999999
+    ],
+    [
+     4,
+     1268114.988,
+     759968,
+     508146.9879999999,
+     -375125.412
+    ],
+    [
+     5,
+     1306126.164,
+     759968,
+     546158.1640000001,
+     171032.7520000001
+    ]
+   ]
+  },
+  "Base": {
+   "payback": 2.5867328754780448,
+   "npv": 1602085.046871793,
+   "roi5": 1.5792953239514165,
+   "cum": [
+    -1627528,
+    -1362936.0,
+    -586063.9999999998,
+    412796.00000000047,
+    1464420.8400000005,
+    2570347.360000001
+   ],
+   "rows": [
+    [
+     1,
+     1024560.0000000001,
+     759968,
+     264592.0000000001,
+     -1362936.0
+    ],
+    [
+     2,
+     1536840.0000000002,
+     759968,
+     776872.0000000002,
+     -586063.9999999998
+    ],
+    [
+     3,
+     1758828.0000000002,
+     759968,
+     998860.0000000002,
+     412796.00000000047
+    ],
+    [
+     4,
+     1811592.84,
+     759968,
+     1051624.84,
+     1464420.8400000005
+    ],
+    [
+     5,
+     1865894.5200000003,
+     759968,
+     1105926.5200000003,
+     2570347.360000001
+    ]
+   ]
+  },
+  "Optimistic (130%)": {
+   "payback": 1.852692087721055,
+   "npv": 3481268.5193707794,
+   "roi5": 3.0535032073180934,
+   "cum": [
+    -1627528,
+    -1055567.9999999998,
+    182356.0000000007,
+    1708864.400000001,
+    3303967.092000001,
+    4969661.968000002
+   ],
+   "rows": [
+    [
+     1,
+     1331928.0000000002,
+     759968,
+     571960.0000000002,
+     -1055567.9999999998
+    ],
+    [
+     2,
+     1997892.0000000005,
+     759968,
+     1237924.0000000005,
+     182356.0000000007
+    ],
+    [
+     3,
+     2286476.4000000004,
+     759968,
+     1526508.4000000004,
+     1708864.400000001
+    ],
+    [
+     4,
+     2355070.6920000003,
+     759968,
+     1595102.6920000003,
+     3303967.092000001
+    ],
+    [
+     5,
+     2425662.8760000006,
+     759968,
+     1665694.8760000006,
+     4969661.968000002
+    ]
+   ]
+  }
+ },
+ "pkgA": 1286270,
+ "pkgC": 2352036,
+ "bom": [
+  [
+   "Core switch, 25G/100G L3, VSX pair",
+   "Aruba CX 8360-32Y4C class",
+   2,
+   22000,
+   "Switching",
+   44000
+  ],
+  [
+   "Tournament-floor access, 48p 1G PoE+, 4x SFP56",
+   "Aruba CX 6300M 48p class",
+   2,
+   6800,
+   "Switching",
+   13600
+  ],
+  [
+   "Broadcast access, 24p 1/2.5/5/10G, 4x SFP56",
+   "Aruba CX 6300M 24p SmartRate",
+   2,
+   7900,
+   "Switching",
+   15800
+  ],
+  [
+   "Office / VIP / IoT access, 48p PoE+",
+   "Aruba CX 6200F 48p class",
+   2,
+   4200,
+   "Switching",
+   8400
+  ],
+  [
+   "SFP28 / SFP+ optics and DAC cables (lot)",
+   "25G SR, 10G SR, DAC",
+   1,
+   6500,
+   "Switching",
+   6500
+  ],
+  [
+   "Next-gen firewall, HA pair (SD-WAN, IPS)",
+   "FortiGate 200G class",
+   2,
+   8500,
+   "Security / WAN",
+   17000
+  ],
+  [
+   "Bonded 5G router for stream backup",
+   "Peplink-class 5G bonding",
+   1,
+   3200,
+   "Security / WAN",
+   3200
+  ],
+  [
+   "Out-of-band console + LTE management",
+   "Opengear-class",
+   1,
+   1200,
+   "Security / WAN",
+   1200
+  ],
+  [
+   "Wi-Fi 6E/7 access points",
+   "Aruba AP-635 / 735 class",
+   10,
+   1150,
+   "Wireless",
+   11500
+  ],
+  [
+   "Synthetic test sensors (latency / Wi-Fi)",
+   "Aruba UXI class",
+   4,
+   300,
+   "Wireless",
+   1200
+  ],
+  [
+   "Tournament match servers, 25G NIC",
+   "1U rack server",
+   2,
+   7500,
+   "Compute",
+   15000
+  ],
+  [
+   "Cat6A drops, installed and certified",
+   "160 drops @ $260",
+   160,
+   260,
+   "Cabling",
+   41600
+  ],
+  [
+   "OM4 fiber backbone, terminations (lot)",
+   "12-strand OM4",
+   1,
+   7500,
+   "Cabling",
+   7500
+  ],
+  [
+   "Patch panels, cords, labeling (lot)",
+   "Cat6A + LC",
+   1,
+   6000,
+   "Cabling",
+   6000
+  ],
+  [
+   "42U enclosed MDF rack",
+   "",
+   1,
+   2400,
+   "Racks / power",
+   2400
+  ],
+  [
+   "12U wall-mount IDF racks",
+   "studio + cafe/office",
+   2,
+   1000,
+   "Racks / power",
+   2000
+  ],
+  [
+   "Metered PDUs",
+   "",
+   4,
+   550,
+   "Racks / power",
+   2200
+  ],
+  [
+   "Online rack UPS 3 kVA (MDF)",
+   "",
+   2,
+   3000,
+   "Racks / power",
+   6000
+  ],
+  [
+   "Online rack UPS 1.5 kVA (IDF)",
+   "",
+   2,
+   1400,
+   "Racks / power",
+   2800
+  ],
+  [
+   "Cable management, labels, misc",
+   "",
+   1,
+   1500,
+   "Racks / power",
+   1500
+  ],
+  [
+   "Install, configure, commission, acceptance test",
+   "",
+   1,
+   30000,
+   "Services",
+   30000
+  ],
+  [
+   "RF survey (predictive + post-install)",
+   "",
+   1,
+   4500,
+   "Services",
+   4500
+  ],
+  [
+   "Project management",
+   "",
+   1,
+   8000,
+   "Services",
+   8000
+  ],
+  [
+   "Spares kit (switch, 2 APs, optics)",
+   "",
+   1,
+   9000,
+   "Services",
+   9000
+  ]
+ ]
+}
